@@ -1,15 +1,19 @@
 {
   "name": "capture-manifest",
   "version": "0.1.0",
-  "description": "Capture-Manifest — AI Capture Provenance Specification, Schema & Conformance Validator",
+  "description": "Capture-Manifest \u2014 AI Capture Provenance Specification, Schema & Conformance Validator",
   "type": "commonjs",
   "scripts": {
-    "test": "node --test tools/validate/__tests__/validate.test.js tools/validate/__tests__/permission-grant.test.js",
+    "test": "node --test tools/validate/__tests__/validate.test.js tools/validate/__tests__/permission-grant.test.js tools/validate/__tests__/schema.test.js",
     "validate": "node tools/validate/index.js"
   },
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/fusionlayerapp/capture-manifest.git"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
   }
 }
