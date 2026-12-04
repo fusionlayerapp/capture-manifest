@@ -1,5 +1,7 @@
 # Capture-Manifest
 
+[![CI](https://github.com/fusionlayerapp/capture-manifest/actions/workflows/ci.yml/badge.svg)](https://github.com/fusionlayerapp/capture-manifest/actions/workflows/ci.yml)
+
 **AI capture provenance protocol** — a machine-readable record of where an AI conversation artifact came from, who captured it, when, under what consent, and what was redacted.
 
 Spun out of [UACP](https://github.com/hn2/uacp) per ADR 0038. Sibling protocols: [AAP](https://github.com/hn2/aap) (operator/action descriptions), [UACP](https://github.com/hn2/uacp) (context payloads).
