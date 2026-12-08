@@ -1,5 +1,5 @@
 {
-  "manifest_version": "0.1",
+  "manifest_version": "0.2",
   "id": "mfst-00000000-0000-0000-0000-000000000002",
   "artifact_id": "art-00000000-0000-0000-0000-000000000002",
   "artifact_hash": "sha256:db616b8a3982e379b248785c878be9033e54baadc0a49ba73391d967f73efcbe",
@@ -33,5 +33,5 @@
     "scheduled_delete_at": "2026-08-19T11:00:01Z"
   },
   "prev_manifest_id": "mfst-00000000-0000-0000-0000-000000000001",
-  "manifest_signature": "sha256:fd26298d409d93873fbdfa08c8417d2112e504971ffc9cb6e7b50964e2f77f2a"
+  "manifest_signature": "sha256:c45294c5835c06140ae7ce1d50b1f3df24a075ce20f0191530a48a85fcc3ec8d"
 }

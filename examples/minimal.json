@@ -1,5 +1,5 @@
 {
-  "manifest_version": "0.1",
+  "manifest_version": "0.2",
   "id": "mfst-00000000-0000-0000-0000-000000000001",
   "artifact_id": "art-00000000-0000-0000-0000-000000000001",
   "artifact_hash": "sha256:19a5b2e0dc16158a300b803721273460d9970dfabe58c2066a7613070b07a4fc",
@@ -15,5 +15,5 @@
   "consent": {
     "basis": "explicit_consent"
   },
-  "manifest_signature": "sha256:b045885e4cb9b3adedc07c42f2db51e63a7a3a50352435801c0ec26893cb6450"
+  "manifest_signature": "sha256:ec14ef47f42083e8e6b5de201b8affc02feab775612876592131de1537257819"
 }

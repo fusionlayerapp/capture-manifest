@@ -7,7 +7,7 @@ const CAPTURE_ERROR_CATALOG = Object.freeze({
     category: 'schema',
     retryable: false,
     message: 'Capture manifest or permission grant is missing required fields or has invalid format.',
-    hint: 'Ensure manifest_version="0.1", id, artifact_id, artifact_hash, source, agent, captured_at, consent, and manifest_signature are valid.',
+    hint: 'Ensure manifest_version="0.2" (or "0.1"), id, artifact_id, artifact_hash, source, agent, captured_at, consent, and manifest_signature are valid.',
   },
   E_CAP_SIGNATURE_MISMATCH: {
     code: 'E_CAP_SIGNATURE_MISMATCH',

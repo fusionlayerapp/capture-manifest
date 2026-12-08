@@ -4,9 +4,9 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { canonicalJson, sha256Hex, validateManifest } = require('../index.js')
 
-function makeValid() {
+function makeValid(version = '0.2') {
   const m = {
-    manifest_version: '0.1',
+    manifest_version: version,
     id: '550e8400-e29b-41d4-a716-446655440000',
     artifact_id: 'b3f8a21c-4e72-4d9b-9c03-e1a2f5d8b6c9',
     artifact_hash: 'sha256:' + 'a'.repeat(64),
@@ -22,6 +22,11 @@ function makeValid() {
 
 test('valid minimal manifest validates', () => {
   const m = makeValid()
+  assert.doesNotThrow(() => validateManifest(m))
+})
+
+test('valid v0.1 manifest still validates', () => {
+  const m = makeValid('0.1')
   assert.doesNotThrow(() => validateManifest(m))
 })
 
@@ -45,7 +50,7 @@ test('missing required field rejected', () => {
 test('wrong manifest_version rejected', () => {
   const m = makeValid()
   m.manifest_version = '1.0'
-  assert.throws(() => validateManifest(m), /manifest_version_must_be_0.1/)
+  assert.throws(() => validateManifest(m), /manifest_version_unsupported:1.0/)
 })
 
 test('invalid artifact_hash format rejected', () => {
