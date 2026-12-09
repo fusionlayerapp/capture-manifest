@@ -4,9 +4,9 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { validatePermissionGrant } = require('../index.js')
 
-function makeValidGrant() {
+function makeValidGrant(version = '0.2') {
   return {
-    capture_manifest_version: '0.1',
+    capture_manifest_version: version,
     vendor: 'cursor',
     agent_key_id: 'sha256:' + 'b'.repeat(64),
     granted_at: '2026-05-21T10:00:00Z',
@@ -16,6 +16,11 @@ function makeValidGrant() {
 
 test('valid minimal grant validates', () => {
   const g = makeValidGrant()
+  assert.doesNotThrow(() => validatePermissionGrant(g))
+})
+
+test('valid v0.1 grant still validates', () => {
+  const g = makeValidGrant('0.1')
   assert.doesNotThrow(() => validatePermissionGrant(g))
 })
 
@@ -51,7 +56,7 @@ test('missing required fields rejected', () => {
 test('wrong capture_manifest_version rejected', () => {
   const g = makeValidGrant()
   g.capture_manifest_version = '1.0'
-  assert.throws(() => validatePermissionGrant(g), /capture_manifest_version_must_be_0.1/)
+  assert.throws(() => validatePermissionGrant(g), /capture_manifest_version_unsupported:1.0/)
 })
 
 test('invalid agent_key_id format rejected', () => {

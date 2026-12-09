@@ -12,8 +12,8 @@ When an AI-generated artifact (a chat transcript, a code diff, a generated docum
 
 ## Spec
 
-- [`spec/v0.1/CAPTURE-MANIFEST.md`](spec/v0.1/CAPTURE-MANIFEST.md) — normative specification
-- [`schema/capture-manifest.schema.json`](schema/capture-manifest.schema.json) — JSON Schema
+- [`spec/v0.2/CAPTURE-MANIFEST.md`](spec/v0.2/CAPTURE-MANIFEST.md) — normative specification (v0.2; previous [`v0.1`](spec/v0.1/CAPTURE-MANIFEST.md))
+- [`schema/v0.2/capture-manifest.schema.json`](schema/v0.2/capture-manifest.schema.json) — JSON Schema (v0.2; previous [`v0.1`](schema/capture-manifest.schema.json))
 
 ## Create and check a manifest
 
@@ -51,7 +51,7 @@ Exit code 0 = valid. Exit code 1 = validation error or bad file. Exit code 2 = m
 
 ```json
 {
-  "manifest_version": "0.1",
+  "manifest_version": "0.2",
   "id": "mfst-00000000-0000-0000-0000-000000000001",
   "artifact_id": "art-00000000-0000-0000-0000-000000000001",
   "artifact_hash": "sha256:19a5b2e0dc16158a300b803721273460d9970dfabe58c2066a7613070b07a4fc",
@@ -59,7 +59,7 @@ Exit code 0 = valid. Exit code 1 = validation error or bad file. Exit code 2 = m
   "agent": { "name": "fusionlayer-daemon", "version": "1.0.0" },
   "captured_at": "2026-05-21T10:00:01Z",
   "consent": { "basis": "explicit_consent" },
-  "manifest_signature": "sha256:b045885e4cb9b3adedc07c42f2db51e63a7a3a50352435801c0ec26893cb6450"
+  "manifest_signature": "sha256:ec14ef47f42083e8e6b5de201b8affc02feab775612876592131de1537257819"
 }
 ```
 
@@ -79,7 +79,7 @@ It is designed to be regulator-legible (GDPR Article 13/14, CCPA §1798.100, EU 
 
 The manifest references a UACP artifact by `artifact_id` and binds to it via `artifact_hash` (SHA-256 of the artifact's canonical JSON). Multiple manifests can chain via `prev_manifest_id`.
 
-### Spec coverage (v0.1)
+### Spec coverage (v0.2)
 
 - §1–9: Core fields, signing, consent, redactions, GDPR/CCPA mapping
 - §10: Permission model (IPC / REST / filesystem grant mechanisms, `CaptureMisPermissionsGrant`)

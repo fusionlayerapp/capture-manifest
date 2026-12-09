@@ -1,6 +1,6 @@
 {
   "name": "capture-manifest-validate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Validator for Capture-Manifest (AI capture provenance protocol)",
   "bin": {
     "capture-manifest-validate": "./index.js"
@@ -21,13 +21,13 @@
     "gdpr"
   ],
   "license": "Apache-2.0",
-  "homepage": "https://github.com/hn2/capture-manifest",
+  "homepage": "https://github.com/fusionlayerapp/capture-manifest",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hn2/capture-manifest.git",
+    "url": "https://github.com/fusionlayerapp/capture-manifest.git",
     "directory": "tools/validate"
   },
   "bugs": {
-    "url": "https://github.com/hn2/capture-manifest/issues"
+    "url": "https://github.com/fusionlayerapp/capture-manifest/issues"
   }
 }

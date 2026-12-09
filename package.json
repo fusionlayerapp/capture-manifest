@@ -1,7 +1,8 @@
 {
   "name": "capture-manifest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capture-Manifest \u2014 AI Capture Provenance Specification, Schema & Conformance Validator",
+  "homepage": "https://github.com/fusionlayerapp/capture-manifest",
   "type": "commonjs",
   "scripts": {
     "test": "node --test tools/validate/__tests__/validate.test.js tools/validate/__tests__/permission-grant.test.js tools/validate/__tests__/schema.test.js",

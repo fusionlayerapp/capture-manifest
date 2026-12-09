@@ -9,6 +9,8 @@ const { CAPTURE_ERROR_CATALOG, lookupCaptureError } = require('./errors.js')
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
 const ISO_Z_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
 const SHA256_RE = /^sha256:[0-9a-f]{64}$/
+const SUPPORTED_VERSIONS = new Set(['0.1', '0.2'])
+const DEFAULT_VERSION = '0.2'
 const SOURCE_KINDS = new Set(['ide', 'chat', 'api', 'mobile', 'cli', 'browser'])
 const CONSENT_BASES = new Set(['explicit_consent', 'legitimate_interest', 'contract', 'legal_obligation', 'vital_interests', 'public_task'])
 const REDACTION_LEVELS = new Set(['none', 'balanced', 'strict'])
@@ -36,7 +38,7 @@ function validateManifest(m) {
   const required = ['manifest_version', 'id', 'artifact_id', 'artifact_hash', 'source', 'agent', 'captured_at', 'consent', 'manifest_signature']
   for (const k of required) if (!(k in m)) throw new Error(`missing_required:${k}`)
 
-  if (m.manifest_version !== '0.1') throw new Error('manifest_version_must_be_0.1')
+  if (!SUPPORTED_VERSIONS.has(m.manifest_version)) throw new Error(`manifest_version_unsupported:${m.manifest_version}`)
   if (typeof m.id !== 'string' || m.id.length < 1) throw new Error('id_invalid')
   if (typeof m.artifact_id !== 'string' || m.artifact_id.length < 1) throw new Error('artifact_id_invalid')
   if (typeof m.artifact_hash !== 'string' || !SHA256_RE.test(m.artifact_hash)) throw new Error('artifact_hash_invalid')
@@ -90,7 +92,7 @@ function validatePermissionGrant(g) {
   const required = ['capture_manifest_version', 'vendor', 'agent_key_id', 'granted_at', 'allowed_kinds']
   for (const k of required) if (!(k in g)) throw new Error(`missing_required:${k}`)
 
-  if (g.capture_manifest_version !== '0.1') throw new Error('capture_manifest_version_must_be_0.1')
+  if (!SUPPORTED_VERSIONS.has(g.capture_manifest_version)) throw new Error(`capture_manifest_version_unsupported:${g.capture_manifest_version}`)
   if (typeof g.vendor !== 'string' || g.vendor.length < 1) throw new Error('vendor_invalid')
   if (typeof g.agent_key_id !== 'string' || !SHA256_RE.test(g.agent_key_id)) throw new Error('agent_key_id_invalid')
   if (typeof g.granted_at !== 'string' || !ISO_Z_RE.test(g.granted_at)) throw new Error('granted_at_invalid')
@@ -131,7 +133,7 @@ function inspectCaptureManifest(m) {
     error = err.message
   }
   return {
-    protocol: 'CaptureManifest/0.1',
+    protocol: `CaptureManifest/${SUPPORTED_VERSIONS.has(m?.manifest_version) ? m.manifest_version : DEFAULT_VERSION}`,
     valid,
     id: m?.id || null,
     artifact_id: m?.artifact_id || null,
@@ -147,7 +149,7 @@ function inspectCaptureManifest(m) {
 
 function runCaptureDoctor() {
   const sample = {
-    manifest_version: '0.1',
+    manifest_version: DEFAULT_VERSION,
     id: 'cap-doc-1',
     artifact_id: 'art-1',
     artifact_hash: `sha256:${'a'.repeat(64)}`,
@@ -166,7 +168,7 @@ function runCaptureDoctor() {
     { name: 'canonical_manifest_signing', status: ok ? 'ok' : 'error', detail: 'Canonical JSON + SHA-256 signature verified' },
     { name: 'error_catalog', status: Object.keys(CAPTURE_ERROR_CATALOG).length >= 4 ? 'ok' : 'error', detail: `${Object.keys(CAPTURE_ERROR_CATALOG).length} structured error codes registered` },
   ]
-  return { healthy: checks.every((c) => c.status === 'ok'), protocol: 'CaptureManifest/0.1', checks }
+  return { healthy: checks.every((c) => c.status === 'ok'), protocol: `CaptureManifest/${DEFAULT_VERSION}`, checks }
 }
 
 function writeCaptureOutputFile(filePath, payload, textOutput, { append = false } = {}) {
